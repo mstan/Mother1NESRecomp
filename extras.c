@@ -17,7 +17,8 @@ extern uint16_t g_rti_target;
 const char *g_rom_path_for_extras = NULL;
 int         g_watchdog_triggered  = 0;
 uint32_t    g_watchdog_frame      = 0;
-char        g_watchdog_stack_dump[1024] = "";
+static char watchdog_stack_storage[1024] = "";
+const char *g_watchdog_stack_dump = watchdog_stack_storage;
 
 uint32_t game_get_expected_crc32(void) { return 0x00F0FBBCu; }
 
